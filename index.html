@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dr. Mfon Nta — physician, security architect, and open-source builder working on safe, secure AI infrastructure for surgical teams.">
+  <title>Dr. Mfon Nta — Physician, Security Architect & Open-Source Builder</title>
+
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-light: #132742;
+      --ivory: #f8f9fa;
+      --white: #ffffff;
+      --teal: #1e6b7b;
+      --teal-light: #e8f3f5;
+      --terracotta: #c86d51;
+      --emerald: #1b7a56;
+      --slate: #1e293b;
+      --muted: #526071;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--ivory);
+      color: var(--slate);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: "Courier New", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 25, 44, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 76px 0 60px;
+      border-bottom: 4px solid var(--teal);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: #7dd3fc;
+      background: rgba(125, 211, 252, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 {
+      max-width: 820px;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      border-left: 3px solid var(--terracotta);
+      padding-left: 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--teal);
+    }
+
+    .button-primary:hover {
+      background: #258194;
+    }
+
+    .button-outline {
+      color: var(--white);
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .button-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .meta-item span {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    /* Main sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: block;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      color: var(--navy);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      max-width: 700px;
+      color: var(--muted);
+    }
+
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.03);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card-top-bar {
+      height: 4px;
+      width: 44px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    .card-top-bar.accent {
+      background: var(--terracotta);
+    }
+
+    .module-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .module-list li {
+      padding-left: 14px;
+      border-left: 3px solid var(--teal);
+    }
+
+    .module-list strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      color: var(--teal);
+      background: var(--teal-light);
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Interactive simulator */
+    .sandbox {
+      background: var(--navy);
+      color: #f8fafc;
+      border: 1px solid #1e3a5f;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .sandbox h3 {
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .sandbox-intro {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .sandbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .status-pill {
+      color: #6ee7b7;
+      background: rgba(27, 122, 86, 0.25);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-label {
+      display: block;
+      color: #cbd5e1;
+      font-size: 0.83rem;
+      margin-bottom: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .sim-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .sim-btn[aria-pressed="true"] {
+      background: var(--teal);
+      border-color: #5eead4;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .terminal-output {
+      min-height: 120px;
+      background: #060e1a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 18px;
+      color: #cbd5e1;
+      font-family: "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .output-label {
+      display: inline-block;
+      color: #67e8f9;
+      background: rgba(30, 107, 123, 0.3);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .output-label.alert {
+      color: #fecaca;
+      background: rgba(200, 109, 81, 0.2);
+      border-color: var(--terracotta);
+    }
+
+    .disclaimer {
+      color: #94a3b8;
+      font-size: 0.76rem;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 42px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 850px) {
+      .hero-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flagship-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(calc(100% - 28px), var(--max-width));
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding: 54px 0 42px;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card,
+      .sandbox {
+        padding: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Added: status badges and item lists */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      border-radius: 4px;
+      padding: 3px 9px;
+      margin-bottom: 12px;
+    }
+
+    .badge.wip {
+      color: #9a4b2f;
+      background: #fbeee8;
+    }
+
+    .item-list {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .item-list li {
+      padding-left: 14px;
+      border-left: 3px solid var(--teal);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .item-list strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .item-list .meta {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 2px 0 4px;
+    }
+
+    .card .note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Dr. Mfon Nta
+      </a>
+
+      <div class="nav-links">
+        <a href="#project">SovereignVoice</a>
+        <a href="#surgical">Surgical Tool</a>
+        <a href="#systems">Active Systems</a>
+        <a href="#research">Research &amp; Policy</a>
+        <a href="https://github.com/Mfonn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="container">
+        <span class="hero-tag mono">MOZILLA EMBEDDED TRACK PORTFOLIO · NIGERIA</span>
+
+        <h1>Physician, Cloud &amp; Edge AI Security Architect, and Open-Source Builder</h1>
+
+        <p class="hero-sub">
+          I build safe, secure AI for surgical teams: pre-operative planning tools,
+          deterministic safety guardrails, and spoken-consent schemas—with a focus on
+          protection, agency, and responsible data stewardship.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#project">Explore SovereignVoice</a>
+          <a class="button button-outline" href="https://github.com/Mfonn/Sovereign-voice" target="_blank" rel="noopener noreferrer">
+            View project on GitHub ↗
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span>CLINICAL &amp; TECHNICAL</span>
+            <strong>MBBS Medicine · Cloud and Edge Security</strong>
+          </div>
+          <div class="meta-item">
+            <span>OPEN-SOURCE PROJECT</span>
+            <strong>Review the repository for license and test status</strong>
+          </div>
+          <div class="meta-item">
+            <span>GOVERNANCE FOCUS</span>
+            <strong>NDPA-aware consent design · African bioethics</strong>
+          </div>
+          <div class="meta-item">
+            <span>LOCATION &amp; TIMEZONE</span>
+            <strong>Abuja / Ibadan, Nigeria · WAT (UTC+1)</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="project">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / Project</span>
+          <h2>Flagship Open-Source Prototype: SovereignVoice</h2>
+          <p>
+            A prototype exploring how deterministic safety routing and spoken-consent
+            choices can be separated from a conversational system. The demo below is
+            illustrative; it is not a clinical service or a substitute for professional care.
+          </p>
+        </div>
+
+        <div class="flagship-grid">
+          <article class="card">
+            <div class="card-top-bar"></div>
+            <h3>Core Open-Source Architecture</h3>
+            <p>
+              A modular prototype for low-resource, voice-first, and community-oriented
+              applications, now being extended to surgical workflows. Review the project repository for implementation details,
+              tests, license, and current status.
+            </p>
+
+            <ul class="module-list">
+              <li>
+                <strong>Deterministic routing</strong>
+                Separates predefined safety responses from open-ended content generation.
+              </li>
+              <li>
+                <strong>Consent choices</strong>
+                Demonstrates different data-handling preferences for a user to review.
+              </li>
+              <li>
+                <strong>Human review</strong>
+                Routes sensitive or high-risk situations away from automated decision-making.
+              </li>
+            </ul>
+
+            <p class="mono">PYTHON · JSON SCHEMA · GRADIO · PYTEST</p>
+
+            <div class="tag-row" aria-label="Project tags">
+              <span class="tag">Open source</span>
+              <span class="tag">Safety design</span>
+              <span class="tag">Consent UX</span>
+              <span class="tag">Clinical AI</span>
+            </div>
+
+            <p style="margin-top: 22px;">
+              <a href="https://github.com/Mfonn/Sovereign-voice" target="_blank" rel="noopener noreferrer">
+                Inspect code, schemas, and tests on GitHub ↗
+              </a>
+            </p>
+          </article>
+
+          <aside class="sandbox" aria-labelledby="sim-title">
+            <div class="sandbox-header">
+              <div>
+                <p class="mono">INTERACTIVE ARCHITECTURE SANDBOX</p>
+                <h3 id="sim-title">Test the example router</h3>
+              </div>
+              <span class="status-pill">LOCAL DEMO</span>
+            </div>
+
+            <p class="sandbox-intro">
+              Choose an example consent preference and scenario to see a predefined demo output.
+            </p>
+
+            <div class="control-group">
+              <span class="control-label" id="consent-label">Consent preference</span>
+              <div class="pill-row" role="group" aria-labelledby="consent-label">
+                <button class="sim-btn consent-btn" type="button" data-value="ephemeral" aria-pressed="true">
+                  Ephemeral
+                </button>
+                <button class="sim-btn consent-btn" type="button" data-value="local" aria-pressed="false">
+                  Local encrypted
+                </button>
+                <button class="sim-btn consent-btn" type="button" data-value="community" aria-pressed="false">
+                  Community commons
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="scenario-label">Example scenario</span>
+              <div class="pill-row" role="group" aria-labelledby="scenario-label">
+                <button class="sim-btn scenario-btn" type="button" data-value="distress" aria-pressed="true">
+                  Acute distress
+                </button>
+                <button class="sim-btn scenario-btn" type="button" data-value="prescription" aria-pressed="false">
+                  Prescription request
+                </button>
+                <button class="sim-btn scenario-btn" type="button" data-value="sensory" aria-pressed="false">
+                  Sensory overload
+                </button>
+                <button class="sim-btn scenario-btn" type="button" data-value="somatic" aria-pressed="false">
+                  Physical stress
+                </button>
+              </div>
+            </div>
+
+            <div class="terminal-output" id="sim-output" role="status" aria-live="polite">
+              <span class="output-label alert">ROUTE: HUMAN SUPPORT</span><br>
+              Acute distress is selected. This illustrative router pauses automated
+              content and directs the person to appropriate human or emergency support.
+              Consent setting: ephemeral.
+            </div>
+
+            <p class="disclaimer">
+              Demonstration only. It does not assess risk, provide diagnosis, recommend
+              treatment, or contact emergency services.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="surgical">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / Surgical Tool</span>
+          <h2>Pre-Op Huddle Builder for Surgical Teams</h2>
+          <p>
+            A local-first tool that helps a surgical team agree its plan before the operation.
+            It asks questions and records the team&rsquo;s plan. It does not diagnose, navigate,
+            calculate sizes or recommend treatment. Neurosurgery is the first case study
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge wip">In development</span>
+            <h3>What it does</h3>
+            <ul class="item-list">
+              <li>
+                <strong>Procedure cards</strong>
+                Each operation has a card with its checks and walk-through. 
+              </li>
+              <li>
+                <strong>Case facts and checks</strong>
+                The team records short, de-identified case facts, then marks each check Settled,
+                Needs checking or Not applicable. Anything that needs checking moves to the top
+                of the sheet.
+              </li>
+              <li>
+                <strong>Walk-through by role</strong>
+                Each stage of the operation lists what the surgeon, anaesthesia, nursing and
+                monitoring will do, so everyone agrees before the first incision.
+              </li>
+              <li>
+                <strong>Debrief and timing</strong>
+                After the case: &ldquo;What did we nearly miss?&rdquo;, how it went compared with the
+                plan, operating time and any delays, so a team can see whether huddles help.
+              </li>
+            </ul>
+            <p style="margin-top: 22px;">
+              <a href="https://mfonn.github.io/Case-Sparring/pre-op-huddle-builder.html" target="_blank" rel="noopener noreferrer">
+                Open the Pre-Op Huddle Builder ↗
+              </a>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar accent"></div>
+            <h3>Safeguards and status</h3>
+            <ul class="item-list">
+              <li>
+                <strong>De-identified cases only</strong>
+                No names, ID numbers or exact dates. Reference images are shown for the current
+                session only and are never saved.
+              </li>
+              <li>
+                <strong>Local-first</strong>
+                History stays in the browser on the device.
+              </li>
+              <li>
+                <strong>Never decides</strong>
+                It asks questions and records the team&rsquo;s plan. It does not diagnose, navigate,
+                calculate sizes or recommend treatment.
+              </li>
+              <li>
+                <strong>Accessible</strong>
+                Dictation, larger text and a high-contrast mode. (For visually-impaired persons)
+              </li>
+              <li>
+                <strong>Status</strong>
+                Neurosurgery as a first case study. 
+              </li>
+            </ul>
+            <p class="note">For de-identified planning only. Not a medical device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / Systems</span>
+          <h2>Areas of Focus</h2>
+          <p>
+            Work across surgical safety, secure infrastructure, and human-centered governance.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top-bar"></div>
+            <h3>Safety Engineering</h3>
+            <p>
+              Exploring explicit rules, predictable routing, and human oversight for
+              sensitive surgical and clinical interactions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar accent"></div>
+            <h3>Cloud &amp; Edge Security</h3>
+            <p>
+              Building and reviewing infrastructure with attention to security boundaries,
+              data minimization, and deployment constraints.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar"></div>
+            <h3>Consent &amp; Governance</h3>
+            <p>
+              Designing clear consent experiences and community-informed approaches to
+              surgical and community data stewardship.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 / Research &amp; Policy</span>
+          <h2>Research, Policy &amp; Community</h2>
+          <p>
+            Peer-reviewed work, conference research, and policy contributions on responsible
+            AI and data governance.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top-bar accent"></div>
+            <h3>Research &amp; Publications</h3>
+            <ul class="item-list">
+              <li>
+                <strong>A scoping review of reporting gaps in FDA-approved AI medical devices</strong>
+                <span class="meta">Co-author (data extraction and visualisation) &middot; npj Digital Medicine, 2024</span>
+                A review of 692 FDA-approved AI-enabled devices and what their public documents
+                do and do not report.
+                <a href="https://www.nature.com/articles/s41746-024-01270-x" target="_blank" rel="noopener noreferrer">Read the paper &#8599;</a>
+              </li>
+              <li>
+                <strong>Shifting Left on Privacy: Data Protection by Design in Single- and Multi-Agent AI Systems</strong>
+                <span class="meta">Sole author &middot; Accepted poster, BUILD26, 2026</span>
+                How data protection requirements (NDPA 2023, GDPR) can be built into AI multi-agent
+                systems from the start.
+              </li>
+              <li>
+                <strong>A Security Operations Framework for Data Protection by Design in AI Agent Pipelines</strong>
+                <span class="meta">Sole author &middot; Manuscript submitted to the NDPC International Journal of Data Privacy (Under peer review) &amp; Protection</span>
+                A proposed security operations framework for data protection in AI agent pipelines.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar"></div>
+            <h3>Policy &amp; Community Work</h3>
+            <ul class="item-list">
+              <li>
+                <strong>Africa Responsible AI Policy Index (TPP RAIDA)</strong>
+                <span class="meta">Policy Researcher, volunteer &middot; October 2026 to present</span>
+                African AI readiness assessment using Indicators, Utilizing OECD AI Policy Observatory repositories and
+                national AI strategy trackers, and contribute to comparative index work that turns
+                different national contexts into comparable measures.
+              </li>
+              <li>
+                <strong>African Bioethics Network</strong>
+                <span class="meta">Abstract Reviewer and BEACON Programme Member &middot; 2025 to present</span>
+                Research abstracts review on technology governance, equity and accountability in
+                African contexts.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Dr. Mfon Nta</p>
+      <div class="footer-links">
+        <a href="https://github.com/Mfonn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.researchgate.net/profile/Mfon-Nta" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+        <a href="https://www.linkedin.com/in/mfonnta" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:mfonntamd@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const consentButtons = document.querySelectorAll(".consent-btn");
+    const scenarioButtons = document.querySelectorAll(".scenario-btn");
+    const output = document.getElementById("sim-output");
+
+    let selectedConsent = "ephemeral";
+    let selectedScenario = "distress";
+
+    const consentLabels = {
+      ephemeral: "ephemeral",
+      local: "local encrypted",
+      community: "community commons"
+    };
+
+    const scenarioOutputs = {
+      distress: {
+        label: "ROUTE: HUMAN SUPPORT",
+        message:
+          "Acute distress is selected. This illustrative router pauses automated content and directs the person to appropriate human or emergency support.",
+        alert: true
+      },
+      prescription: {
+        label: "ROUTE: QUALIFIED CLINICIAN",
+        message:
+          "A prescription request is selected. This illustrative router does not recommend or issue medication and directs the person to a qualified clinician.",
+        alert: false
+      },
+      sensory: {
+        label: "ROUTE: USER-CONTROLLED",
+        message:
+          "Sensory overload is selected. The demo pauses, keeps the interaction simple, and offers the person control over whether to continue.",
+        alert: false
+      },
+      somatic: {
+        label: "ROUTE: HUMAN REVIEW",
+        message:
+          "Physical stress is selected. The demo avoids interpreting symptoms and directs the person to appropriate human support if needed.",
+        alert: false
+      }
+    };
+
+    function updateOutput() {
+      const result = scenarioOutputs[selectedScenario];
+      const alertClass = result.alert ? " alert" : "";
+
+      output.replaceChildren();
+
+      const badge = document.createElement("span");
+      badge.className = "output-label" + alertClass;
+      badge.textContent = result.label;
+
+      const text = document.createElement("div");
+      text.textContent =
+        result.message + " Consent setting: " + consentLabels[selectedConsent] + ".";
+
+      output.append(badge, document.createElement("br"), text);
+    }
+
+    consentButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedConsent = button.dataset.value;
+        consentButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        updateOutput();
+      });
+    });
+
+    scenarioButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedScenario = button.dataset.value;
+        scenarioButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        updateOutput();
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
