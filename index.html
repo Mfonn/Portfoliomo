@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dr. Mfon Nta — physician, security architect, and open-source builder working on safe, secure AI infrastructure for surgical teams.">
+  <meta name="description" content="Dr. Mfon Nta: physician, security engineer and open-source builder of consent and safety tools for community mental health and surgical teams.">
   <title>Dr. Mfon Nta — Physician, Security Architect & Open-Source Builder</title>
 
   <style>
@@ -592,9 +592,8 @@
       </a>
 
       <div class="nav-links">
-        <a href="#project">SovereignVoice</a>
-        <a href="#surgical">Surgical Tool</a>
-        <a href="#systems">Active Systems</a>
+        <a href="#project">Fellowship project</a>
+        <a href="#built">Built so far</a>
         <a href="#research">Research &amp; Policy</a>
         <a href="https://github.com/Mfonn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
@@ -609,15 +608,14 @@
         <h1>Physician, Cloud &amp; Edge AI Security Architect, and Open-Source Builder</h1>
 
         <p class="hero-sub">
-          I build safe, secure AI for surgical teams: pre-operative planning tools,
-          deterministic safety guardrails, and spoken-consent schemas—with a focus on
-          protection, agency, and responsible data stewardship.
+          I build open-source consent and safety tools, so people stay in control of
+          sensitive health data and AI hands over to a human when it should.
         </p>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="#project">Explore SovereignVoice</a>
+          <a class="button button-primary" href="#project">See the fellowship project</a>
           <a class="button button-outline" href="https://github.com/Mfonn/Sovereign-voice" target="_blank" rel="noopener noreferrer">
-            View project on GitHub ↗
+            SovereignVoice on GitHub ↗
           </a>
         </div>
 
@@ -627,8 +625,8 @@
             <strong>MBBS Medicine · Cloud and Edge Security</strong>
           </div>
           <div class="meta-item">
-            <span>OPEN-SOURCE PROJECT</span>
-            <strong>Review the repository for license and test status</strong>
+            <span>OPEN SOURCE</span>
+            <strong>SovereignVoice, public on GitHub</strong>
           </div>
           <div class="meta-item">
             <span>GOVERNANCE FOCUS</span>
@@ -636,7 +634,7 @@
           </div>
           <div class="meta-item">
             <span>LOCATION &amp; TIMEZONE</span>
-            <strong>Abuja / Ibadan, Nigeria · WAT (UTC+1)</strong>
+            <strong>Abuja, Nigeria · WAT (UTC+1)</strong>
           </div>
         </div>
       </div>
@@ -645,231 +643,83 @@
     <section id="project">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">01 / Project</span>
-          <h2>Flagship Open-Source Prototype: SovereignVoice</h2>
+          <span class="section-kicker">01 / Fellowship project</span>
+          <h2>SovereignMind: open-source privacy and safety tools for community mental health</h2>
           <p>
-            A prototype exploring how deterministic safety routing and spoken-consent
-            choices can be separated from a conversational system. The demo below is
-            illustrative; it is not a clinical service or a substitute for professional care.
-          </p>
-        </div>
-
-        <div class="flagship-grid">
-          <article class="card">
-            <div class="card-top-bar"></div>
-            <h3>Core Open-Source Architecture</h3>
-            <p>
-              A modular prototype for low-resource, voice-first, and community-oriented
-              applications, now being extended to surgical workflows. Review the project repository for implementation details,
-              tests, license, and current status.
-            </p>
-
-            <ul class="module-list">
-              <li>
-                <strong>Deterministic routing</strong>
-                Separates predefined safety responses from open-ended content generation.
-              </li>
-              <li>
-                <strong>Consent choices</strong>
-                Demonstrates different data-handling preferences for a user to review.
-              </li>
-              <li>
-                <strong>Human review</strong>
-                Routes sensitive or high-risk situations away from automated decision-making.
-              </li>
-            </ul>
-
-            <p class="mono">PYTHON · JSON SCHEMA · GRADIO · PYTEST</p>
-
-            <div class="tag-row" aria-label="Project tags">
-              <span class="tag">Open source</span>
-              <span class="tag">Safety design</span>
-              <span class="tag">Consent UX</span>
-              <span class="tag">Clinical AI</span>
-            </div>
-
-            <p style="margin-top: 22px;">
-              <a href="https://github.com/Mfonn/Sovereign-voice" target="_blank" rel="noopener noreferrer">
-                Inspect code, schemas, and tests on GitHub ↗
-              </a>
-            </p>
-          </article>
-
-          <aside class="sandbox" aria-labelledby="sim-title">
-            <div class="sandbox-header">
-              <div>
-                <p class="mono">INTERACTIVE ARCHITECTURE SANDBOX</p>
-                <h3 id="sim-title">Test the example router</h3>
-              </div>
-              <span class="status-pill">LOCAL DEMO</span>
-            </div>
-
-            <p class="sandbox-intro">
-              Choose an example consent preference and scenario to see a predefined demo output.
-            </p>
-
-            <div class="control-group">
-              <span class="control-label" id="consent-label">Consent preference</span>
-              <div class="pill-row" role="group" aria-labelledby="consent-label">
-                <button class="sim-btn consent-btn" type="button" data-value="ephemeral" aria-pressed="true">
-                  Ephemeral
-                </button>
-                <button class="sim-btn consent-btn" type="button" data-value="local" aria-pressed="false">
-                  Local encrypted
-                </button>
-                <button class="sim-btn consent-btn" type="button" data-value="community" aria-pressed="false">
-                  Community commons
-                </button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <span class="control-label" id="scenario-label">Example scenario</span>
-              <div class="pill-row" role="group" aria-labelledby="scenario-label">
-                <button class="sim-btn scenario-btn" type="button" data-value="distress" aria-pressed="true">
-                  Acute distress
-                </button>
-                <button class="sim-btn scenario-btn" type="button" data-value="prescription" aria-pressed="false">
-                  Prescription request
-                </button>
-                <button class="sim-btn scenario-btn" type="button" data-value="sensory" aria-pressed="false">
-                  Sensory overload
-                </button>
-                <button class="sim-btn scenario-btn" type="button" data-value="somatic" aria-pressed="false">
-                  Physical stress
-                </button>
-              </div>
-            </div>
-
-            <div class="terminal-output" id="sim-output" role="status" aria-live="polite">
-              <span class="output-label alert">ROUTE: HUMAN SUPPORT</span><br>
-              Acute distress is selected. This illustrative router pauses automated
-              content and directs the person to appropriate human or emergency support.
-              Consent setting: ephemeral.
-            </div>
-
-            <p class="disclaimer">
-              Demonstration only. It does not assess risk, provide diagnosis, recommend
-              treatment, or contact emergency services.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="surgical">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">02 / Surgical Tool</span>
-          <h2>Pre-Op Huddle Builder for Surgical Teams</h2>
-          <p>
-            A local-first tool that helps a surgical team agree its plan before the operation.
-            It asks questions and records the team&rsquo;s plan. It does not diagnose, navigate,
-            calculate sizes or recommend treatment. Neurosurgery is the first case study
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <article class="card">
-            <span class="badge wip">In development</span>
-            <h3>What it does</h3>
-            <ul class="item-list">
-              <li>
-                <strong>Procedure cards</strong>
-                Each operation has a card with its checks and walk-through. 
-              </li>
-              <li>
-                <strong>Case facts and checks</strong>
-                The team records short, de-identified case facts, then marks each check Settled,
-                Needs checking or Not applicable. Anything that needs checking moves to the top
-                of the sheet.
-              </li>
-              <li>
-                <strong>Walk-through by role</strong>
-                Each stage of the operation lists what the surgeon, anaesthesia, nursing and
-                monitoring will do, so everyone agrees before the first incision.
-              </li>
-              <li>
-                <strong>Debrief and timing</strong>
-                After the case: &ldquo;What did we nearly miss?&rdquo;, how it went compared with the
-                plan, operating time and any delays, so a team can see whether huddles help.
-              </li>
-            </ul>
-            <p style="margin-top: 22px;">
-              <a href="https://mfonn.github.io/Case-Sparring/pre-op-huddle-builder.html" target="_blank" rel="noopener noreferrer">
-                Open the Pre-Op Huddle Builder ↗
-              </a>
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-top-bar accent"></div>
-            <h3>Safeguards and status</h3>
-            <ul class="item-list">
-              <li>
-                <strong>De-identified cases only</strong>
-                No names, ID numbers or exact dates. Reference images are shown for the current
-                session only and are never saved.
-              </li>
-              <li>
-                <strong>Local-first</strong>
-                History stays in the browser on the device.
-              </li>
-              <li>
-                <strong>Never decides</strong>
-                It asks questions and records the team&rsquo;s plan. It does not diagnose, navigate,
-                calculate sizes or recommend treatment.
-              </li>
-              <li>
-                <strong>Accessible</strong>
-                Dictation, larger text and a high-contrast mode. (For visually-impaired persons)
-              </li>
-              <li>
-                <strong>Status</strong>
-                Neurosurgery as a first case study. 
-              </li>
-            </ul>
-            <p class="note">For de-identified planning only. Not a medical device.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="systems">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">03 / Systems</span>
-          <h2>Areas of Focus</h2>
-          <p>
-            Work across surgical safety, secure infrastructure, and human-centered governance.
+            My proposed project, responding to the Slum &amp; Rural Health Initiative&rsquo;s
+            challenge: community-owned tools for consent, privacy and benefit-sharing around
+            mental health data. 
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <div class="card-top-bar"></div>
-            <h3>Safety Engineering</h3>
+            <h3>Consent and safety layer</h3>
             <p>
-              Exploring explicit rules, predictable routing, and human oversight for
-              sensitive surgical and clinical interactions.
+              Data stays on the person&rsquo;s device by default. People choose how it is used.
+              Fixed rules send crises to a human, not to an AI.
             </p>
           </article>
 
           <article class="card">
             <div class="card-top-bar accent"></div>
-            <h3>Cloud &amp; Edge Security</h3>
+            <h3>Community interface</h3>
             <p>
-              Building and reviewing infrastructure with attention to security boundaries,
-              data minimization, and deployment constraints.
+              Young people, people with lived experience and community health workers help
+              decide who can use shared data and how.
             </p>
           </article>
 
           <article class="card">
             <div class="card-top-bar"></div>
-            <h3>Consent &amp; Governance</h3>
+            <h3>Open release</h3>
             <p>
-              Designing clear consent experiences and community-informed approaches to
-              surgical and community data stewardship.
+              Code, consent templates, safety tests and a plain-language guide, so small clinics
+              can use them without costly consultants.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="built">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / Built so far</span>
+          <h2>Working code Repository</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge">Open source</span>
+            <h3>SovereignVoice</h3>
+            <p>
+              A prototype with spoken-consent choices based on the Nigeria Data Protection Act
+              2023, crisis routing with fixed rules, and automated safety tests. It is the
+              starting point for SovereignMind.
+            </p>
+            <p class="mono" style="margin-top: 14px;">PYTHON · JSON SCHEMA · GRADIO · PYTEST</p>
+            <p style="margin-top: 14px;">
+              <a href="https://github.com/Mfonn/Sovereign-voice" target="_blank" rel="noopener noreferrer">
+                Code, schemas and tests on GitHub ↗
+              </a>
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge wip">In development</span>
+            <h3>Pre-Op Huddle Builder</h3>
+            <p>
+              A local-first tool that helps a surgical team agree its plan before an operation.
+              It asks questions and records the plan. It does not diagnose or recommend
+              treatment. Neurosurgery is the first case study, and the goal is shorter
+              operations. De-identified cases only.
+            </p>
+            <p style="margin-top: 14px;">
+              <a href="https://mfonn.github.io/Case-Sparring/pre-op-huddle-builder.html" target="_blank" rel="noopener noreferrer">
+                Open the tool ↗
+              </a>
             </p>
           </article>
         </div>
@@ -879,7 +729,7 @@
     <section id="research">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">04 / Research &amp; Policy</span>
+          <span class="section-kicker">03 / Research &amp; Policy</span>
           <h2>Research, Policy &amp; Community</h2>
           <p>
             Peer-reviewed work, conference research, and policy contributions on responsible
@@ -902,12 +752,12 @@
               <li>
                 <strong>Shifting Left on Privacy: Data Protection by Design in Single- and Multi-Agent AI Systems</strong>
                 <span class="meta">Sole author &middot; Accepted poster, BUILD26, 2026</span>
-                How data protection requirements (NDPA 2023, GDPR) can be built into AI multi-agent
+                How data protection requirements (NDPA 2023, GDPR) can be built into AI agent
                 systems from the start.
               </li>
               <li>
                 <strong>A Security Operations Framework for Data Protection by Design in AI Agent Pipelines</strong>
-                <span class="meta">Sole author &middot; Manuscript submitted to the NDPC International Journal of Data Privacy (Under peer review) &amp; Protection</span>
+                <span class="meta">Sole author &middot; Submitted to the NDPC International Journal of Data Privacy &amp; Protection</span>
                 A proposed security operations framework for data protection in AI agent pipelines.
               </li>
             </ul>
@@ -920,14 +770,14 @@
               <li>
                 <strong>Africa Responsible AI Policy Index (TPP RAIDA)</strong>
                 <span class="meta">Policy Researcher, volunteer &middot; October 2026 to present</span>
-                African AI readiness assessment using Indicators, Utilizing OECD AI Policy Observatory repositories and
+                I assess African AI readiness using OECD AI Policy Observatory repositories and
                 national AI strategy trackers, and contribute to comparative index work that turns
                 different national contexts into comparable measures.
               </li>
               <li>
                 <strong>African Bioethics Network</strong>
                 <span class="meta">Abstract Reviewer and BEACON Programme Member &middot; 2025 to present</span>
-                Research abstracts review on technology governance, equity and accountability in
+                I review research abstracts on technology governance, equity and accountability in
                 African contexts.
               </li>
             </ul>
@@ -944,89 +794,12 @@
         <a href="https://github.com/Mfonn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.researchgate.net/profile/Mfon-Nta" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
         <a href="https://www.linkedin.com/in/mfonnta" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:mfonntamd@gmail.com">Email</a>
+        <a href="mailto:mfon@biocircuitlaboratories.com.ng">Email</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const consentButtons = document.querySelectorAll(".consent-btn");
-    const scenarioButtons = document.querySelectorAll(".scenario-btn");
-    const output = document.getElementById("sim-output");
-
-    let selectedConsent = "ephemeral";
-    let selectedScenario = "distress";
-
-    const consentLabels = {
-      ephemeral: "ephemeral",
-      local: "local encrypted",
-      community: "community commons"
-    };
-
-    const scenarioOutputs = {
-      distress: {
-        label: "ROUTE: HUMAN SUPPORT",
-        message:
-          "Acute distress is selected. This illustrative router pauses automated content and directs the person to appropriate human or emergency support.",
-        alert: true
-      },
-      prescription: {
-        label: "ROUTE: QUALIFIED CLINICIAN",
-        message:
-          "A prescription request is selected. This illustrative router does not recommend or issue medication and directs the person to a qualified clinician.",
-        alert: false
-      },
-      sensory: {
-        label: "ROUTE: USER-CONTROLLED",
-        message:
-          "Sensory overload is selected. The demo pauses, keeps the interaction simple, and offers the person control over whether to continue.",
-        alert: false
-      },
-      somatic: {
-        label: "ROUTE: HUMAN REVIEW",
-        message:
-          "Physical stress is selected. The demo avoids interpreting symptoms and directs the person to appropriate human support if needed.",
-        alert: false
-      }
-    };
-
-    function updateOutput() {
-      const result = scenarioOutputs[selectedScenario];
-      const alertClass = result.alert ? " alert" : "";
-
-      output.replaceChildren();
-
-      const badge = document.createElement("span");
-      badge.className = "output-label" + alertClass;
-      badge.textContent = result.label;
-
-      const text = document.createElement("div");
-      text.textContent =
-        result.message + " Consent setting: " + consentLabels[selectedConsent] + ".";
-
-      output.append(badge, document.createElement("br"), text);
-    }
-
-    consentButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedConsent = button.dataset.value;
-        consentButtons.forEach((item) => {
-          item.setAttribute("aria-pressed", String(item === button));
-        });
-        updateOutput();
-      });
-    });
-
-    scenarioButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedScenario = button.dataset.value;
-        scenarioButtons.forEach((item) => {
-          item.setAttribute("aria-pressed", String(item === button));
-        });
-        updateOutput();
-      });
-    });
-
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
